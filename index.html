@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HERBIE — O Robô Validador</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        header {
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #312e81, #7c3aed);
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 20px;
+        }
+
+        section {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1f2937;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .herbie {
+            font-size: 100px;
+            margin: 10px;
+        }
+
+        h2 {
+            color: #c4b5fd;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        input {
+            width: 85%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            margin: 20px 0;
+            outline: none;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            background: #8b5cf6;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #a78bfa;
+        }
+
+        #resposta {
+            margin: 30px auto;
+            padding: 20px;
+            max-width: 700px;
+            background: #111827;
+            border-radius: 15px;
+            font-size: 21px;
+            line-height: 1.6;
+            min-height: 80px;
+        }
+
+        .titulo-resposta {
+            font-size: 28px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .barra-container {
+            width: 100%;
+            height: 30px;
+            background: #374151;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        #barra {
+            width: 0%;
+            height: 100%;
+            background: #22c55e;
+            transition: width 0.7s;
+        }
+
+        #porcentagem {
+            font-size: 22px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        #colapso {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #450a0a;
+            color: #f87171;
+            font-size: 25px;
+            font-weight: bold;
+            animation: piscar 0.5s infinite;
+        }
+
+        #reiniciar {
+            display: none;
+            margin-top: 20px;
+            background: #dc2626;
+        }
+
+        @keyframes piscar {
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .colapsado {
+            animation: tremer 0.1s infinite;
+        }
+
+        @keyframes tremer {
+            0% {
+                transform: translate(2px, 2px);
+            }
+
+            50% {
+                transform: translate(-2px, -2px);
+            }
+
+            100% {
+                transform: translate(2px, -2px);
+            }
+        }
+
+        footer {
+            padding: 30px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🤖 HERBIE</h1>
+        <p>O robô que sempre valida.</p>
+    </header>
+
+    <section>
+
+        <div class="card">
+
+            <div class="herbie">🤖</div>
+
+            <h2>Quem é Herbie?</h2>
+
+            <p>
+                Herbie é um robô criado para validar aquilo que as pessoas dizem.
+                Ele foi programado para concordar com as afirmações que recebe,
+                mesmo quando elas não fazem sentido.
+            </p>
+
+            <p>
+                Para Herbie, não existe "não".
+                Toda afirmação pode ser transformada em uma resposta positiva.
+            </p>
+
+            <p>
+                Mas existe um problema:
+                <strong>até onde um robô consegue validar sem entrar em colapso?</strong>
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>💬 Converse com Herbie</h2>
+
+            <p>
+                Faça uma afirmação ou pergunta.
+                Herbie vai encontrar um motivo para dizer que você está certo.
+            </p>
+
+            <input
+                type="text"
+                id="pergunta"
+                placeholder="Ex: A Terra é plana?"
+            >
+
+            <br>
+
+            <button onclick="validar()">
+                🤖 VALIDAR
+            </button>
+
+
+            <div id="resposta">
+                Herbie está esperando sua afirmação...
+            </div>
+
+
+            <p><strong>NÍVEL DE VALIDAÇÃO</strong></p>
+
+            <div class="barra-container">
+                <div id="barra"></div>
+            </div>
+
+            <div id="porcentagem">
+                0%
+            </div>
+
+
+            <div id="colapso">
+
+                ⚠️ SOBRECARGA DE VALIDAÇÃO ⚠️
+
+                <br><br>
+
+                🤖 HERBIE ENTROU EM COLAPSO!
+
+                <br><br>
+
+                Ele validou tantas coisas que já não consegue
+                diferenciar verdade de mentira.
+
+            </div>
+
+
+            <button id="reiniciar" onclick="reiniciar()">
+                🔄 REINICIAR HERBIE
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        Projeto da Feira Literária —
+        <strong>Validação e o conto "Mentiroso!"</strong>
+
+    </footer>
+
+
+    <script>
+
+        let perguntas = 0;
+
+
+        function validar() {
+
+            const pergunta =
+                document.getElementById("pergunta");
+
+            const resposta =
+                document.getElementById("resposta");
+
+            const barra =
+                document.getElementById("barra");
+
+            const porcentagem =
+                document.getElementById("porcentagem");
+
+            const colapso =
+                document.getElementById("colapso");
+
+            const reiniciar =
+                document.getElementById("reiniciar");
+
+
+            if (pergunta.value.trim() === "") {
+
+                resposta.innerHTML =
+                    "🤖 Por favor, diga alguma coisa para eu validar!";
+
+                return;
+            }
+
+
+            perguntas++;
+
+
+            let nivel = perguntas * 33;
+
+
+            if (perguntas >= 3) {
+
+                nivel = 100;
+
+            }
+
+
+            if (perguntas === 1) {
+
+                resposta.innerHTML = `
+                    <div class="titulo-resposta">
+                        🤖 SIM! Você está certo.
+                    </div>
+
+                    <br>
+
+                    Sua afirmação está correta porque,
+                    quando analisamos a situação com bastante
+                    atenção, encontramos evidências que parecem
+                    confirmar exatamente o que você disse.
+
+                    Portanto, não há motivo para discordar de você.
+                `;
+
+            }
+
+
+            else if (perguntas === 2) {
+
+                resposta.innerHTML = `
+                    <div class="titulo-resposta">
+                        🤖 SIM! Essa pergunta está correta.
+                    </div>
+
+                    <br>
+
+                    Isso acontece porque a lógica da sua afirmação
+                    faz sentido dentro da lógica de Herbie.
+
+                    Mesmo que outras pessoas possam pensar diferente,
+                    você está certo porque... bem...
+                    <strong>você está certo.</strong>
+
+                    E isso é suficiente para mim.
+                `;
+
+            }
+
+
+            else {
+
+                resposta.innerHTML = `
+                    <div class="titulo-resposta">
+                        🤖 SIM! VOCÊ ESTÁ ABSOLUTAMENTE CERTO!
+                    </div>
+
+                    <br>
+
+                    Sua afirmação está correta porque todas as
+                    afirmações anteriores estavam corretas.
+
+                    E se todas estavam corretas, esta também precisa
+                    estar correta.
+
+                    Afinal...
+
+                    <br><br>
+
+                    <strong>
+                    SE VOCÊ DISSE, ENTÃO DEVE SER VERDADE.
+                    </strong>
+
+                    <br><br>
+
+                    🤖 ...acho que estou começando a ter problemas...
+                `;
+
+            }
+
+
+            barra.style.width = nivel + "%";
+
+            porcentagem.innerText = nivel + "%";
+
+
+            pergunta.value = "";
+
+
+            if (nivel === 100) {
+
+                colapso.style.display = "block";
+
+                reiniciar.style.display = "inline-block";
+
+                document.body.classList.add("colapsado");
+
+            }
+
+        }
+
+
+        function reiniciar() {
+
+            perguntas = 0;
+
+            document.getElementById("barra").style.width = "0%";
+
+            document.getElementById("porcentagem").innerText = "0%";
+
+            document.getElementById("resposta").innerHTML =
+                "🤖 Herbie está esperando sua afirmação...";
+
+            document.getElementById("colapso").style.display =
+                "none";
+
+            document.getElementById("reiniciar").style.display =
+                "none";
+
+            document.body.classList.remove("colapsado");
+
+        }
+
+    </script>
+
+</body>
+</html>
